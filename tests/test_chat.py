@@ -81,3 +81,38 @@ def test_client_cannot_override_authenticated_role(
     assert response.status_code == 200
     assert response.json()["role"] == "engineering"
     assert captured_roles == ["engineering"]
+
+
+def test_chat_does_not_call_llm_when_no_documents_are_retrieved(
+    client,
+    auth_headers,
+    monkeypatch,
+):
+    import app.api.chat as chat_module
+
+    llm_called = False
+
+    def fake_generate_response(prompt: str):
+        nonlocal llm_called
+        llm_called = True
+        return "This should not be generated."
+
+    monkeypatch.setattr(
+        chat_module,
+        "retrieve_documents",
+        lambda query, role: [],
+    )
+    monkeypatch.setattr(
+        chat_module,
+        "generate_response",
+        fake_generate_response,
+    )
+
+    response = client.post(
+        "/chat",
+        headers=auth_headers,
+        json={"message": "Show me confidential finance data"},
+    )
+
+    assert response.status_code == 404
+    assert llm_called is False

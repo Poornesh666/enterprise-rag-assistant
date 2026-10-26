@@ -135,3 +135,13 @@ def test_retrieval_returns_empty_list_when_no_documents_found(
     )
 
     assert docs == []
+
+
+def test_unknown_role_is_rejected(mock_vectordb):
+    with pytest.raises(ValueError, match="Unknown role"):
+        retriever.retrieve_documents(
+            "confidential company information",
+            "unknown-role",
+        )
+
+    mock_vectordb.similarity_search.assert_not_called()

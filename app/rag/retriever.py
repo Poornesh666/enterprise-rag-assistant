@@ -6,8 +6,21 @@ def retrieve_documents(query: str, role: str):
     Retrieve documents from ChromaDB based on the user's role.
     """
 
-    role = role.lower()
+    role = role.strip().lower()
     top_k = settings.top_k
+
+    allowed_roles = {
+        "c-levelexecutives",
+        "employee",
+        "engineering",
+        "finance",
+        "hr",
+        "marketing",
+        "general",
+    }
+
+    if role not in allowed_roles:
+        raise ValueError(f"Unknown role: {role}")
 
     if role == "c-levelexecutives":
         docs = vectordb.similarity_search(
