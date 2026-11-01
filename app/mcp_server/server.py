@@ -1,6 +1,7 @@
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
+from mcp.server.mcpserver.tools.base import ToolError
 
 from app.core.database import SessionLocal
 from app.core.security import verify_access_token
@@ -23,18 +24,33 @@ def authenticate_request(ctx: Context) -> str:
     """
 
     headers = ctx.headers or {}
-    authorization = headers.get("authorization", "")
 
-    if not authorization.startswith("Bearer "):
-        raise ValueError("Missing or invalid authorization header.")
+    # HTTP header names are case-insensitive.
+    authorization = next(
+        (
+            value
+            for key, value in headers.items()
+            if key.lower() == "authorization"
+        ),
+        "",
+    )
+
+    # Validate the Bearer authentication scheme.
+    if not authorization.lower().startswith("bearer "):
+        raise ToolError("Missing or invalid authorization header.")
 
     token = authorization.split(" ", 1)[1].strip()
 
+    if not token:
+        raise ToolError("Missing access token.")
+
+    # Validate JWT signature and expiration.
     user_data = verify_access_token(token)
 
     if user_data is None:
-        raise ValueError("Invalid or expired access token.")
+        raise ToolError("Invalid or expired access token.")
 
+    # Retrieve the current role from the database.
     db = SessionLocal()
 
     try:
@@ -45,7 +61,7 @@ def authenticate_request(ctx: Context) -> str:
         )
 
         if user is None:
-            raise ValueError("Authenticated user does not exist.")
+            raise ToolError("Authenticated user does not exist.")
 
         return user.role
 
@@ -63,13 +79,13 @@ def search_internal_documents(
     user's current role and document access permissions.
     """
 
-    if not query.strip():
-        raise ValueError("Search query cannot be empty.")
+    if not query or not query.strip():
+        raise ToolError("Search query cannot be empty.")
 
     role = authenticate_request(ctx)
 
     documents = retrieve_documents(
-        query=query,
+        query=query.strip(),
         role=role,
     )
 
