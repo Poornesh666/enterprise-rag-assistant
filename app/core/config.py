@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
+from typing import Literal
 
 class Settings(BaseSettings):
     groq_api_key: str
@@ -23,6 +23,11 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore"
     )
+    
+    # Retrieval configuration
+    retrieval_mode: Literal["vector", "bm25", "hybrid"] = "vector"
+    hybrid_candidate_k: int = 20
+    rrf_k: int = 60
 
 
 settings = Settings()

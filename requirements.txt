@@ -68,3 +68,8 @@ langchain-core==1.4.8
 # Model Context Protocol
 mcp==2.3.0
 httpx2==2.16.0
+
+# -------------------------
+# Keyword Retrieval
+# -------------------------
+rank-bm25==0.2.2
