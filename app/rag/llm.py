@@ -13,11 +13,6 @@ client = Groq(
 
 
 def generate_response(prompt: str) -> str:
-    # --- ADD DEBUG PRINTS HERE ---
-    print(f"DEBUG: Using Model -> '{settings.groq_model}'")
-    print(f"DEBUG: Using API Key -> '{settings.groq_api_key[:8]}...'")
-    # -----------------------------
-
     try:
         response = client.chat.completions.create(
             model=settings.groq_model,

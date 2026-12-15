@@ -1,22 +1,49 @@
-def test_chat_success(client, auth_headers):
+import app.rag.graph as graph_module
+from langchain_core.documents import Document
+
+
+def mock_graph_dependencies(monkeypatch):
+    """Mock retrieval and generation inside the LangGraph nodes."""
+
+    documents = [
+        Document(
+            page_content="Engineering deployment policy.",
+            metadata={"role": "engineering"},
+        )
+    ]
+
+    monkeypatch.setattr(
+        graph_module,
+        "retrieve_documents",
+        lambda query, role: documents,
+    )
+
+    monkeypatch.setattr(
+        graph_module,
+        "generate_response",
+        lambda prompt: "Use the approved engineering deployment process.",
+    )
+
+
+def test_chat_success(client, auth_headers, monkeypatch):
+    mock_graph_dependencies(monkeypatch)
+
     response = client.post(
         "/chat",
         headers=auth_headers,
-        json={
-            "message": "What is the deployment strategy?"
-        },
+        json={"message": "What is the deployment strategy?"},
     )
 
     assert response.status_code == 200
 
     data = response.json()
-    
+
     assert data["username"] == "Tony"
     assert data["role"] == "engineering"
     assert "response" in data
     assert data["query"] == "What is the deployment strategy?"
-    
-    
+
+
 def test_chat_without_token_is_rejected(client):
     response = client.post(
         "/chat",
@@ -41,15 +68,10 @@ def test_client_cannot_override_authenticated_role(
     auth_headers,
     monkeypatch,
 ):
-    import app.api.chat as chat_module
-
     captured_roles = []
 
     def fake_retrieve_documents(query: str, role: str):
         captured_roles.append(role)
-
-        # Return a minimal document so the endpoint can continue.
-        from langchain_core.documents import Document
 
         return [
             Document(
@@ -59,12 +81,13 @@ def test_client_cannot_override_authenticated_role(
         ]
 
     monkeypatch.setattr(
-        chat_module,
+        graph_module,
         "retrieve_documents",
         fake_retrieve_documents,
     )
+
     monkeypatch.setattr(
-        chat_module,
+        graph_module,
         "generate_response",
         lambda prompt: "Use the approved engineering deployment process.",
     )
@@ -88,24 +111,18 @@ def test_chat_does_not_call_llm_when_no_documents_are_retrieved(
     auth_headers,
     monkeypatch,
 ):
-    import app.api.chat as chat_module
-
-    llm_called = False
-
-    def fake_generate_response(prompt: str):
-        nonlocal llm_called
-        llm_called = True
-        return "This should not be generated."
+    llm_calls = []
 
     monkeypatch.setattr(
-        chat_module,
+        graph_module,
         "retrieve_documents",
         lambda query, role: [],
     )
+
     monkeypatch.setattr(
-        chat_module,
+        graph_module,
         "generate_response",
-        fake_generate_response,
+        lambda prompt: llm_calls.append(prompt),
     )
 
     response = client.post(
@@ -115,4 +132,4 @@ def test_chat_does_not_call_llm_when_no_documents_are_retrieved(
     )
 
     assert response.status_code == 404
-    assert llm_called is False
+    assert len(llm_calls) == 0

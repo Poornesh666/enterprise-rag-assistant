@@ -60,3 +60,11 @@ langchain-chroma
 # groq
 # -------------------------
 groq>=0.1.0
+
+# AI Workflow Orchestration
+langgraph==1.2.7
+langchain-core==1.4.8
+
+# Model Context Protocol
+mcp==2.3.0
+httpx2==2.16.0
