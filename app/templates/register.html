@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — Enterprise RAG Assistant{% endblock %}
+
+{% block content %}
+<div class="auth-topbar">
+  <button
+    type="button"
+    class="btn btn-secondary"
+    data-theme-toggle
+    aria-label="Toggle color theme"
+  >
+    <span data-theme-label>Dark mode</span>
+  </button>
+</div>
+
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="register-heading">
+    <div class="brand-header">
+      <img src="/static/favicon.svg" alt="Enterprise RAG logo" class="brand-logo">
+      <h1 id="register-heading" class="brand-title">Create Employee Account</h1>
+    </div>
+    <p class="auth-subtitle">
+      Public registration creates a standard employee-level account.
+    </p>
+
+    <div id="auth-error" class="auth-alerts" aria-live="polite">
+      {% if error_message %}
+        {% include "partials/error.html" %}
+      {% endif %}
+    </div>
+
+    <form
+      class="auth-form"
+      method="post"
+      action="/ui/register"
+      hx-post="/ui/register"
+      hx-target="#auth-error"
+      hx-swap="innerHTML"
+      hx-indicator="#register-loading"
+      hx-disabled-elt="#register-submit-btn"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="form-group">
+        <label for="register-username" class="form-label">Username</label>
+        <input
+          id="register-username"
+          name="username"
+          type="text"
+          class="form-input"
+          autocomplete="username"
+          placeholder="Choose a username (min. 3 characters)"
+          minlength="3"
+          maxlength="50"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="register-password" class="form-label">Password</label>
+        <input
+          id="register-password"
+          name="password"
+          type="password"
+          class="form-input"
+          autocomplete="new-password"
+          placeholder="Minimum 6 characters"
+          minlength="6"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="register-confirm-password" class="form-label">Confirm Password</label>
+        <input
+          id="register-confirm-password"
+          name="confirm_password"
+          type="password"
+          class="form-input"
+          autocomplete="new-password"
+          placeholder="Re-enter your password"
+          minlength="6"
+          required
+        >
+      </div>
+
+      <button id="register-submit-btn" type="submit" class="btn btn-primary btn-full">
+        Register Employee Account
+      </button>
+
+      <div class="auth-status-row">
+        <span id="register-loading" class="htmx-indicator" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Creating account...</span>
+        </span>
+      </div>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account?
+      <a href="/ui/login">Sign in</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

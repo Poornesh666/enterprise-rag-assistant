@@ -1,0 +1,31 @@
+{% if clear_error %}
+<div id="chat-error" hx-swap-oob="innerHTML"></div>
+{% endif %}
+
+<section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-title">
+  <div class="welcome-hero">
+    <h2 id="welcome-title" class="welcome-title">Welcome, {{ user.username }}</h2>
+    <p class="welcome-subtitle">
+      You are authenticated with the <strong>{{ user.role }}</strong> role.
+      Ask a question below to search FinSolve documents authorized for your access level.
+    </p>
+    <p class="welcome-meta">
+      Note: Each query is evaluated independently without conversational memory.
+    </p>
+  </div>
+
+  <div>
+    <p class="sidebar-section-label">Suggested Questions for {{ user.role }}</p>
+    <div class="suggestions-grid">
+      {% for q in suggested_questions %}
+      <button
+        type="button"
+        class="suggestion-btn"
+        data-suggested-question="{{ q }}"
+      >
+        {{ q }}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>

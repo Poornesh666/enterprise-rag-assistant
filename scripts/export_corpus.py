@@ -3,10 +3,11 @@ import json
 from pathlib import Path
 from collections import Counter
 
-from app.core.database import vectordb
+from app.rag.vectorstore import get_vectordb
 
 
 def main():
+    vectordb = get_vectordb()
     data = vectordb.get(
         include=["documents", "metadatas"]
     )

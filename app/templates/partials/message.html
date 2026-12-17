@@ -1,0 +1,23 @@
+<div class="message-row message-row-{{ msg_role }}">
+  <article
+    class="message-bubble message-bubble-{{ msg_role }}{% if no_documents %} message-bubble-notice{% endif %}"
+  >
+    <div class="message-header">
+      <span class="message-author">
+        {% if msg_role == "user" %}You{% else %}Enterprise RAG Assistant{% endif %}
+      </span>
+      {% if msg_role == "assistant" and access_role %}
+        <span>Role scope: {{ access_role }}</span>
+      {% endif %}
+    </div>
+
+    <div class="message-body">{{ content }}</div>
+
+    {% if msg_role == "assistant" and latency is defined and latency is not none %}
+    <div class="message-footer">
+      <span>Single-turn RAG response</span>
+      <span>Latency: {{ latency }}s</span>
+    </div>
+    {% endif %}
+  </article>
+</div>

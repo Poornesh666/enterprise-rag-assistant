@@ -58,3 +58,12 @@ Thumbs.db
 app/chroma_db/
 app/chroma_db_backup/
 app/chroma_db_build_*/
+
+evaluation/corpus.json
+evaluation/answer_results.json
+
+# Local evaluation artifacts
+evaluation/answer_results*.json
+
+# Local backup files
+*.bak

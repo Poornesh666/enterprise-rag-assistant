@@ -6,6 +6,13 @@ from langchain_core.documents import Document
 
 import app.rag.retriever as retriever
 
+@pytest.fixture(autouse=True)
+def force_vector_retrieval(monkeypatch):
+    monkeypatch.setattr(
+        retriever.settings,
+        "retrieval_mode",
+        "vector",
+    )
 
 @pytest.fixture
 def mock_vectordb(monkeypatch):

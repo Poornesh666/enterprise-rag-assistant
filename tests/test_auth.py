@@ -40,7 +40,7 @@ def test_register_success(client):
     data = response.json()
 
     assert data["username"] == "pytest_user"
-    assert data["role"] == "engineering"
+    assert data["role"] == "employee"
     
 def test_register_duplicate_username(client):
     response = client.post(
@@ -65,3 +65,27 @@ def test_login_nonexistent_user(client):
     )
 
     assert response.status_code == 401
+    
+def test_register_cannot_assign_privileged_role(client):
+    response = client.post(
+        "/register",
+        json={
+            "username": "privilege_test_user",
+            "password": "testpassword123",
+            "role": "c-levelexecutives",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["role"] == "employee"
+
+    login_response = client.post(
+        "/login",
+        data={
+            "username": "privilege_test_user",
+            "password": "testpassword123",
+        },
+    )
+
+    assert login_response.status_code == 200
+    assert login_response.json()["role"] == "employee"

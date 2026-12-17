@@ -1,0 +1,45 @@
+# Render Blueprint for single Docker web service on Render Free tier.
+# Note: On Render's free tier, the local filesystem (including SQLite enterprise_rag.db)
+# is ephemeral and resets across deploys, restarts, and spin-downs.
+
+services:
+  - type: web
+    name: enterprise-rag-assistant
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: SECRET_KEY
+        sync: false
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: ALGORITHM
+        value: HS256
+      - key: CHROMA_DB_PATH
+        value: app/chroma_db
+      - key: COLLECTION_NAME
+        value: finsolve_docs
+      - key: TOP_K
+        value: "5"
+      - key: RETRIEVAL_MODE
+        value: hybrid
+      - key: HYBRID_CANDIDATE_K
+        value: "10"
+      - key: RRF_K
+        value: "60"
+      - key: ONNX_INTRA_OP_THREADS
+        value: "1"
+      - key: ONNX_INTER_OP_THREADS
+        value: "1"
+      - key: MAX_CONCURRENT_RAG_REQUESTS
+        value: "2"

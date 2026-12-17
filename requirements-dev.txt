@@ -1,0 +1,18 @@
+-r requirements.txt
+
+# -------------------------
+# Ingestion & Chunking
+# -------------------------
+langchain-community==0.4.2
+langchain-text-splitters==1.1.2
+
+# -------------------------
+# Testing
+# -------------------------
+pytest==9.1.1
+
+# Optional legacy HuggingFace benchmark dependencies (not used in production):
+# langchain-huggingface
+# sentence-transformers
+# torch
+# transformers
