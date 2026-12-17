@@ -4,4 +4,15 @@ __pycache__
 .pytest_cache
 *.pyc
 .env
+.env.*
+!.env.example
+*.db
 enterprise_rag.db
+evaluation/
+tests/
+scripts/
+assets/
+*.bak
+app/chroma_db/
+app/chroma_db_backup/
+app/chroma_db_build_*/

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Chat — Enterprise RAG Assistant{% endblock %}
+
+{% block content %}
+<div id="app-shell" class="app-shell">
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="Workspace sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-info">
+          <img src="/static/favicon.svg" alt="Enterprise RAG logo" class="brand-logo">
+          <span class="sidebar-brand-title">Enterprise RAG</span>
+        </div>
+      </div>
+
+      <div>
+        <p class="sidebar-section-label">Signed In As</p>
+        <div class="user-card">
+          <div class="user-name">{{ user.username }}</div>
+          <span class="role-badge">{{ user.role }}</span>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <p class="sidebar-section-label">Conversation</p>
+        <form
+          method="post"
+          action="/ui/chat/clear"
+          hx-post="/ui/chat/clear"
+          hx-target="#chat-messages"
+          hx-swap="innerHTML"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="btn btn-secondary btn-full">
+            Clear Chat
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <p class="sidebar-note">
+        Each question runs an independent role-filtered retrieval and answer pipeline.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-ghost btn-full"
+        data-theme-toggle
+        aria-label="Toggle color theme"
+      >
+        <span data-theme-label>Dark mode</span>
+      </button>
+
+      <form
+        method="post"
+        action="/ui/logout"
+        hx-post="/ui/logout"
+      >
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-secondary btn-full">
+          Sign Out
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="chat-main">
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <button
+          id="sidebar-toggle"
+          type="button"
+          class="icon-btn"
+          aria-label="Toggle sidebar"
+          title="Toggle sidebar"
+        >
+          &#9776;
+        </button>
+        <h1 class="chat-header-title">FinSolve Enterprise Knowledge Assistant</h1>
+      </div>
+      <div class="chat-header-right">
+        <span class="role-badge">{{ user.role }}</span>
+      </div>
+    </header>
+
+    <main id="chat-scroll-area" class="chat-scroll-area">
+      <div id="chat-messages" class="chat-container">
+        {% include "partials/welcome.html" %}
+      </div>
+    </main>
+
+    <footer class="composer-wrapper">
+      <div class="composer-inner">
+        <div id="chat-error" class="chat-error-slot" aria-live="polite"></div>
+
+        <form
+          id="chat-form"
+          class="composer-form"
+          method="post"
+          action="/ui/chat"
+          hx-post="/ui/chat"
+          hx-target="#chat-messages"
+          hx-swap="beforeend"
+          hx-indicator="#chat-loading"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+          <label for="chat-input" class="sr-only">Ask a question</label>
+          <textarea
+            id="chat-input"
+            name="message"
+            class="composer-textarea"
+            rows="1"
+            maxlength="2000"
+            placeholder="Ask a question about your authorized FinSolve documents..."
+            required
+          ></textarea>
+
+          <button id="chat-submit-btn" type="submit" class="btn btn-primary">
+            Send
+          </button>
+        </form>
+
+        <div class="composer-meta-row">
+          <p class="composer-hint">
+            Press Enter to send, Shift+Enter for a new line.
+          </p>
+          <span id="chat-loading" class="htmx-indicator" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Searching authorized documents &amp; generating answer...</span>
+          </span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+{% endblock %}

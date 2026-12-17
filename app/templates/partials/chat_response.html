@@ -1,0 +1,12 @@
+<div id="welcome-screen" hx-swap-oob="delete"></div>
+<div id="chat-error" hx-swap-oob="innerHTML"></div>
+
+<div class="message-exchange">
+  {% with msg_role="user", content=question, no_documents=false %}
+    {% include "partials/message.html" %}
+  {% endwith %}
+
+  {% with msg_role="assistant", content=answer, access_role=role, latency=latency, no_documents=no_documents %}
+    {% include "partials/message.html" %}
+  {% endwith %}
+</div>

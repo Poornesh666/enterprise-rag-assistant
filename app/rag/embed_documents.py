@@ -16,10 +16,10 @@ from langchain_community.document_loaders import (
     TextLoader,
     UnstructuredFileLoader,
 )
-from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
 
 from app.core.config import settings
+from app.rag.embeddings import ChromaONNXEmbeddings
 
 
 # ---------------------------------------------------------
@@ -37,9 +37,13 @@ EXPECTED_DEPARTMENTS = {
     "marketing",
 }
 
-embedding_model = HuggingFaceEmbeddings(
-    model_name=settings.embedding_model
-)
+
+def get_embedding_model() -> ChromaONNXEmbeddings:
+    """Lazily initialize the ONNX MiniLM embedding adapter for ingestion."""
+    return ChromaONNXEmbeddings(
+        intra_op_num_threads=settings.onnx_intra_op_threads,
+        inter_op_num_threads=settings.onnx_inter_op_threads,
+    )
 
 
 # ---------------------------------------------------------
@@ -179,7 +183,7 @@ def build_vector_database() -> None:
     try:
         db = Chroma.from_documents(
             documents=all_split_docs,
-            embedding=embedding_model,
+            embedding=get_embedding_model(),
             persist_directory=str(temp_dir),
             collection_name=settings.collection_name,
         )

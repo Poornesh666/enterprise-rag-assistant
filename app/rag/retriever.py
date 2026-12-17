@@ -1,7 +1,7 @@
 
 from langchain_core.documents import Document
 
-from app.core.database import vectordb
+from app.rag.vectorstore import vectordb
 from app.core.config import settings
 
 from app.rag.access_policy import get_access_filter

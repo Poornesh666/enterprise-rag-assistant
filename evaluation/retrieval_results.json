@@ -1,0 +1,2118 @@
+{
+  "configuration": {
+    "top_k": 5,
+    "candidate_k": 10,
+    "rrf_k": 60,
+    "total_questions": 30
+  },
+  "summary": {
+    "vector": {
+      "questions": 30,
+      "precision_at_5": 0.15333333333333335,
+      "recall_at_5": 0.7666666666666667,
+      "mrr_at_5": 0.6722222222222223,
+      "hit_rate_at_5": 0.7666666666666667,
+      "mean_latency_ms": 13.763103333621984,
+      "p95_latency_ms": 24.62759999980335,
+      "access_violations": 0
+    },
+    "bm25": {
+      "questions": 30,
+      "precision_at_5": 0.18666666666666668,
+      "recall_at_5": 0.9333333333333333,
+      "mrr_at_5": 0.8666666666666667,
+      "hit_rate_at_5": 0.9333333333333333,
+      "mean_latency_ms": 6.035120000039266,
+      "p95_latency_ms": 8.118199999444187,
+      "access_violations": 0
+    },
+    "hybrid": {
+      "questions": 30,
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.8888888888888888,
+      "hit_rate_at_5": 1,
+      "mean_latency_ms": 19.769323333457578,
+      "p95_latency_ms": 23.352000000159023,
+      "access_violations": 0
+    }
+  },
+  "by_query_type": {
+    "vector": {
+      "keyword": {
+        "questions": 10,
+        "precision_at_5": 0.14,
+        "recall_at_5": 0.7,
+        "mrr_at_5": 0.65,
+        "hit_rate_at_5": 0.7,
+        "mean_latency_ms": 12.874380000357633,
+        "p95_latency_ms": 16.81749999988824,
+        "access_violations": 0
+      },
+      "semantic": {
+        "questions": 10,
+        "precision_at_5": 0.16,
+        "recall_at_5": 0.8,
+        "mrr_at_5": 0.8,
+        "hit_rate_at_5": 0.8,
+        "mean_latency_ms": 15.312890000859625,
+        "p95_latency_ms": 25.16219999961322,
+        "access_violations": 0
+      },
+      "mixed": {
+        "questions": 10,
+        "precision_at_5": 0.16,
+        "recall_at_5": 0.8,
+        "mrr_at_5": 0.5666666666666667,
+        "hit_rate_at_5": 0.8,
+        "mean_latency_ms": 13.102039999648696,
+        "p95_latency_ms": 16.03859999886481,
+        "access_violations": 0
+      }
+    },
+    "bm25": {
+      "keyword": {
+        "questions": 10,
+        "precision_at_5": 0.18000000000000002,
+        "recall_at_5": 0.9,
+        "mrr_at_5": 0.9,
+        "hit_rate_at_5": 0.9,
+        "mean_latency_ms": 5.921260000104667,
+        "p95_latency_ms": 8.806500001810491,
+        "access_violations": 0
+      },
+      "semantic": {
+        "questions": 10,
+        "precision_at_5": 0.18000000000000002,
+        "recall_at_5": 0.9,
+        "mrr_at_5": 0.8,
+        "hit_rate_at_5": 0.9,
+        "mean_latency_ms": 6.160050000107731,
+        "p95_latency_ms": 7.94089999908465,
+        "access_violations": 0
+      },
+      "mixed": {
+        "questions": 10,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.9,
+        "hit_rate_at_5": 1,
+        "mean_latency_ms": 6.024049999905401,
+        "p95_latency_ms": 7.638099999894621,
+        "access_violations": 0
+      }
+    },
+    "hybrid": {
+      "keyword": {
+        "questions": 10,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.95,
+        "hit_rate_at_5": 1,
+        "mean_latency_ms": 18.511340000259224,
+        "p95_latency_ms": 22.64590000049793,
+        "access_violations": 0
+      },
+      "semantic": {
+        "questions": 10,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.8166666666666667,
+        "hit_rate_at_5": 1,
+        "mean_latency_ms": 21.05645999945409,
+        "p95_latency_ms": 31.25059999729274,
+        "access_violations": 0
+      },
+      "mixed": {
+        "questions": 10,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.9,
+        "hit_rate_at_5": 1,
+        "mean_latency_ms": 19.74017000065942,
+        "p95_latency_ms": 22.325500001898035,
+        "access_violations": 0
+      }
+    }
+  },
+  "detailed_results": {
+    "vector": [
+      {
+        "question_id": "Q01",
+        "query_type": "keyword",
+        "role": "engineering",
+        "method": "vector",
+        "retrieved_ids": [
+          "19e77360-62b1-43cd-bd9c-f367346de664",
+          "b0903c96-0faf-4648-8b56-864f3b35b2a2",
+          "8c1320c0-a99d-4c4d-bede-c05837169bc1",
+          "fdbb8a5a-4673-4066-b6ea-64f4c2485576",
+          "d3f8bf65-febc-461d-a78d-dc6aef7e49cc"
+        ],
+        "relevant_ids": [
+          "19e77360-62b1-43cd-bd9c-f367346de664"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 10.711900002206676,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q02",
+        "query_type": "keyword",
+        "role": "engineering",
+        "method": "vector",
+        "retrieved_ids": [
+          "163ca743-f6bd-435f-a069-cb0c49601c2e",
+          "c3abdd9a-a089-4da1-8409-cd7d45155797",
+          "b0903c96-0faf-4648-8b56-864f3b35b2a2",
+          "bc93cb4f-b2a1-4535-90c0-76e7726fe096",
+          "049e04f8-4300-4f53-be18-3698cdea1b83"
+        ],
+        "relevant_ids": [
+          "163ca743-f6bd-435f-a069-cb0c49601c2e"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 12.575900000229012,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q03",
+        "query_type": "semantic",
+        "role": "engineering",
+        "method": "vector",
+        "retrieved_ids": [
+          "1ded6ffe-ad4b-45d2-8b0c-d38f6fc800d7",
+          "2cccd8f2-1826-4048-88d1-61b68da10eed",
+          "7d920424-10fe-463f-9738-35d24c331fa2",
+          "d6748ce4-6c6d-4cd9-b2fa-4859f8ddfaf1",
+          "133deef0-aadb-4065-b633-f9a2789593aa"
+        ],
+        "relevant_ids": [
+          "1ded6ffe-ad4b-45d2-8b0c-d38f6fc800d7"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 10.547500001848675,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q04",
+        "query_type": "semantic",
+        "role": "engineering",
+        "method": "vector",
+        "retrieved_ids": [
+          "798517ae-8942-4ece-bf78-123072eaa54b",
+          "a8180f10-8786-496f-8baf-3e83952d2298",
+          "3ce2be20-8957-4662-b6c2-65044d96eb33",
+          "0210e049-6361-4a31-8f3b-9a16fea2fa7b",
+          "eb05766e-5135-4364-a94f-34e350bb86ba"
+        ],
+        "relevant_ids": [
+          "798517ae-8942-4ece-bf78-123072eaa54b"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 13.605000000097789,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q05",
+        "query_type": "mixed",
+        "role": "engineering",
+        "method": "vector",
+        "retrieved_ids": [
+          "636e8084-636c-4d27-8a6d-623f5a970857",
+          "f2051fc3-688d-4aeb-a9fb-d0c189c31b40",
+          "2cccd8f2-1826-4048-88d1-61b68da10eed",
+          "798517ae-8942-4ece-bf78-123072eaa54b",
+          "eb05766e-5135-4364-a94f-34e350bb86ba"
+        ],
+        "relevant_ids": [
+          "636e8084-636c-4d27-8a6d-623f5a970857"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 10.93340000079479,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q06",
+        "query_type": "mixed",
+        "role": "engineering",
+        "method": "vector",
+        "retrieved_ids": [
+          "7ccc4df5-6357-4dd5-adfc-726cff6e581a",
+          "bc93cb4f-b2a1-4535-90c0-76e7726fe096",
+          "de55cf63-cf25-42b2-b606-25526c9179e0",
+          "e834158a-8d14-466a-9a46-99178a3b5353",
+          "a8180f10-8786-496f-8baf-3e83952d2298"
+        ],
+        "relevant_ids": [
+          "7ccc4df5-6357-4dd5-adfc-726cff6e581a"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 13.282399999297922,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q07",
+        "query_type": "keyword",
+        "role": "finance",
+        "method": "vector",
+        "retrieved_ids": [
+          "59737f1a-76c7-41d5-8275-10a17c0d6344",
+          "8031a046-b4fb-40fe-9148-27010e83bb6f",
+          "cb6d1721-1599-400b-aeb4-e351b7a2f10f",
+          "6130ba21-876c-4900-bdfa-e055fd232852",
+          "fe17ccb3-ee34-46ac-af9b-5ba025e15c43"
+        ],
+        "relevant_ids": [
+          "59737f1a-76c7-41d5-8275-10a17c0d6344"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 14.645800001744647,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q08",
+        "query_type": "keyword",
+        "role": "finance",
+        "method": "vector",
+        "retrieved_ids": [
+          "7de4eab6-c95c-4f49-aa52-56c84ad472a9",
+          "24b2ef5a-7f95-462d-9c7d-4006342ba6ab",
+          "fc351103-ac66-4ab4-9b8e-dad09c2585ac",
+          "e24f9ce1-2ea3-414f-92c3-b491d14c2ac8",
+          "6fb80daa-fc43-4b0a-a275-696c88eb3d1c"
+        ],
+        "relevant_ids": [
+          "7de4eab6-c95c-4f49-aa52-56c84ad472a9"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 12.80409999890253,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q09",
+        "query_type": "semantic",
+        "role": "finance",
+        "method": "vector",
+        "retrieved_ids": [
+          "4cbbd3c2-2713-4c57-bba4-eeecd294fac3",
+          "fe17ccb3-ee34-46ac-af9b-5ba025e15c43",
+          "64bbc027-2abd-4cdc-8c83-105e528fa6b8",
+          "ad9f7be4-7529-43f7-9b9b-01f95569f48d",
+          "580cc10a-491e-433d-a21b-5454ec44afeb"
+        ],
+        "relevant_ids": [
+          "4cbbd3c2-2713-4c57-bba4-eeecd294fac3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 24.62759999980335,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q10",
+        "query_type": "semantic",
+        "role": "finance",
+        "method": "vector",
+        "retrieved_ids": [
+          "56315fac-360d-4db7-9dbc-437eb9e445ec",
+          "36e394f9-3f90-4492-be6e-825f6996ede4",
+          "535c8fb0-9ac4-493d-9018-ec62a7f23f1d",
+          "3cd3308f-3621-4ea3-b50c-cec65df24e3a",
+          "727db3c7-e15c-4833-b2a6-3f96d8c39afd"
+        ],
+        "relevant_ids": [
+          "56315fac-360d-4db7-9dbc-437eb9e445ec"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 25.16219999961322,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q11",
+        "query_type": "mixed",
+        "role": "finance",
+        "method": "vector",
+        "retrieved_ids": [
+          "cf63f631-802a-4d60-8770-1510f36f8283",
+          "32034843-8e03-4e70-8180-f3b458d5daa0",
+          "b03e2c9e-df7d-4b6e-a77d-cb1e422df534",
+          "ac79e689-93a8-44f7-9417-f73318e6f5d3",
+          "c9a4b315-603a-4be5-8ab2-7fa6359fc95e"
+        ],
+        "relevant_ids": [
+          "cf63f631-802a-4d60-8770-1510f36f8283"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 14.040099998965161,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q12",
+        "query_type": "mixed",
+        "role": "finance",
+        "method": "vector",
+        "retrieved_ids": [
+          "1bde4e0b-8d1c-463d-8645-f4f8ed6d0d83",
+          "5e226a0a-4bff-4cbd-aea4-a0c01de15862",
+          "b7f78899-dc0b-4306-b3b5-d1977066e126",
+          "2354c07c-9ccf-408d-b70e-f553e0fe9b1a",
+          "727db3c7-e15c-4833-b2a6-3f96d8c39afd"
+        ],
+        "relevant_ids": [
+          "5e226a0a-4bff-4cbd-aea4-a0c01de15862"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 12.832600001274841,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q13",
+        "query_type": "keyword",
+        "role": "employee",
+        "method": "vector",
+        "retrieved_ids": [
+          "8fa0a603-71fd-4634-ada4-044d6175f150",
+          "915b7b5a-5ecd-4c83-a4eb-d6c60e5ad3e8",
+          "daf59de9-0786-4165-95f6-876f6f92edb6",
+          "bab11709-ec79-475f-b46a-22b6b1995627",
+          "3fc6bd18-9e1d-4b88-a8b8-2211ac66ca8d"
+        ],
+        "relevant_ids": [
+          "8fa0a603-71fd-4634-ada4-044d6175f150"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 10.94070000181091,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q14",
+        "query_type": "keyword",
+        "role": "employee",
+        "method": "vector",
+        "retrieved_ids": [
+          "50d7089c-8169-47d8-8819-4d2b1660ff84",
+          "22048b08-91e3-44e3-9c1d-57cd42cd5d66",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "8fa0a603-71fd-4634-ada4-044d6175f150"
+        ],
+        "relevant_ids": [
+          "50d7089c-8169-47d8-8819-4d2b1660ff84"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 11.628200001723599,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q15",
+        "query_type": "semantic",
+        "role": "employee",
+        "method": "vector",
+        "retrieved_ids": [
+          "daf59de9-0786-4165-95f6-876f6f92edb6",
+          "fba46f12-f76f-4325-b62f-27e46174ec5e",
+          "bab11709-ec79-475f-b46a-22b6b1995627",
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "655015cd-1832-415b-83c4-340a1ef86248"
+        ],
+        "relevant_ids": [
+          "daf59de9-0786-4165-95f6-876f6f92edb6"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 10.440400001243688,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q16",
+        "query_type": "semantic",
+        "role": "employee",
+        "method": "vector",
+        "retrieved_ids": [
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "d938cb5e-5655-44e2-ac5f-523dec023b5b",
+          "50d7089c-8169-47d8-8819-4d2b1660ff84",
+          "22048b08-91e3-44e3-9c1d-57cd42cd5d66"
+        ],
+        "relevant_ids": [
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 12.694000000919914,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q17",
+        "query_type": "mixed",
+        "role": "employee",
+        "method": "vector",
+        "retrieved_ids": [
+          "12a20f5e-e874-4ed0-881c-bbe51d9f0505",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d",
+          "65f3a36d-74f6-4248-b036-337320c9f225",
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5"
+        ],
+        "relevant_ids": [
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hit": 1,
+        "latency_ms": 16.03859999886481,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q18",
+        "query_type": "mixed",
+        "role": "employee",
+        "method": "vector",
+        "retrieved_ids": [
+          "fba46f12-f76f-4325-b62f-27e46174ec5e",
+          "daf59de9-0786-4165-95f6-876f6f92edb6",
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "0adf889b-d602-4af1-88a6-d3723299d7a7",
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d"
+        ],
+        "relevant_ids": [
+          "fba46f12-f76f-4325-b62f-27e46174ec5e"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 14.122199998382712,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q19",
+        "query_type": "keyword",
+        "role": "hr",
+        "method": "vector",
+        "retrieved_ids": [
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "5a84b26e-4445-476e-8507-82ab48375223",
+          "9daa39a8-a0cb-407c-aa18-35589c99f94a",
+          "aa952f8f-2c1a-42cf-a5d5-5ca560c2528e"
+        ],
+        "relevant_ids": [
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 14.487199998256983,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q20",
+        "query_type": "keyword",
+        "role": "hr",
+        "method": "vector",
+        "retrieved_ids": [
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "5ea20486-b8e3-4040-81e2-cd0337f6e020",
+          "06fe4663-c32c-4ed3-99d8-4757dd9fcc24",
+          "20740d68-3b6c-4514-9dd1-34f04dd89933"
+        ],
+        "relevant_ids": [
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 11.67419999910635,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q21",
+        "query_type": "semantic",
+        "role": "hr",
+        "method": "vector",
+        "retrieved_ids": [
+          "2b47d437-62aa-4519-b31f-93546d9f52ab",
+          "69282773-a723-49e7-8b05-d84a0f0bc6ba",
+          "830870dc-ffd7-4f59-b25e-f0051dc6c6d4",
+          "fd5266d2-e429-495e-b6e9-8e4498a222be",
+          "c79c4b36-27a8-40c2-a146-95a8899b70ae"
+        ],
+        "relevant_ids": [
+          "0238433a-3af0-4953-9cc6-b20f311c451d"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 12.338900000031572,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q22",
+        "query_type": "semantic",
+        "role": "hr",
+        "method": "vector",
+        "retrieved_ids": [
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "5bc21bb9-b48c-4574-a635-76219ccc18f7",
+          "800681c1-3020-48a8-9eab-1d4b08b51d2a",
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "20740d68-3b6c-4514-9dd1-34f04dd89933"
+        ],
+        "relevant_ids": [
+          "04146b2a-8c5f-4246-a19c-b05961c72df6"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 13.634100003400818,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q23",
+        "query_type": "mixed",
+        "role": "hr",
+        "method": "vector",
+        "retrieved_ids": [
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "e15402e6-c535-4232-9e41-184fbb09f150",
+          "a4ae33fc-dc90-4866-b2b2-68ba884c505d",
+          "2d916d87-56d7-438e-a9fc-2aeb05896cd9"
+        ],
+        "relevant_ids": [
+          "04e0cb72-eec9-43c5-8a50-c179f283aca1"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 14.228299998649163,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q24",
+        "query_type": "mixed",
+        "role": "hr",
+        "method": "vector",
+        "retrieved_ids": [
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "06fe4663-c32c-4ed3-99d8-4757dd9fcc24",
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "2d916d87-56d7-438e-a9fc-2aeb05896cd9",
+          "8fa72bff-f0da-4d23-998c-204d42dc7be6"
+        ],
+        "relevant_ids": [
+          "06dadf6d-dd8c-4200-b8e1-9d98095c2050"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 13.469800000166288,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q25",
+        "query_type": "keyword",
+        "role": "marketing",
+        "method": "vector",
+        "retrieved_ids": [
+          "886a64ba-215b-45a1-aaf4-85b31213bb6f",
+          "6e3e11b5-6da9-4a83-961d-0d84fc89d76b",
+          "7b1dc5ec-2e31-4b35-8dfa-70b0238ae321",
+          "705f9dc2-8f35-4cd3-b419-4360028d5547",
+          "2a2acad5-827b-4e29-b4e0-537887c0bb98"
+        ],
+        "relevant_ids": [
+          "6e3e11b5-6da9-4a83-961d-0d84fc89d76b"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 16.81749999988824,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q26",
+        "query_type": "keyword",
+        "role": "marketing",
+        "method": "vector",
+        "retrieved_ids": [
+          "f570f02f-a17f-4611-b900-de79941de252",
+          "6391be81-e670-4092-869d-7382195ec321",
+          "5b33f84a-10dd-49e0-9b8e-ecf51e1bec6a",
+          "065b78a9-2ca9-4500-a8a2-f79c85553607",
+          "0ae1152e-4577-44fa-b452-f1550a83c486"
+        ],
+        "relevant_ids": [
+          "257dab81-d702-4d62-a56e-2d3198213c23"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 12.458299999707378,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q27",
+        "query_type": "semantic",
+        "role": "marketing",
+        "method": "vector",
+        "retrieved_ids": [
+          "1ae868ab-f9dc-4bb7-8a44-4199776afb04",
+          "29191ded-dfcf-4134-9a53-87a499156bb5",
+          "8d8f894d-49f2-4ba6-9810-43a5b7129e85",
+          "2f97c3d4-4093-4732-8a76-31acaab10ff3",
+          "c25fc386-2a9c-4e42-b2ef-53d9f6a4a7eb"
+        ],
+        "relevant_ids": [
+          "1ae868ab-f9dc-4bb7-8a44-4199776afb04"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 15.29859999936889,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q28",
+        "query_type": "semantic",
+        "role": "marketing",
+        "method": "vector",
+        "retrieved_ids": [
+          "754eabc0-9ff1-48ee-948d-7a7928b69004",
+          "06337070-b46a-45ae-b3af-3bb137ca26d7",
+          "90e59884-5201-473f-b29d-a1d38eff13a3",
+          "065b78a9-2ca9-4500-a8a2-f79c85553607",
+          "4bc5b295-6941-4ba6-ab34-714e983ccc44"
+        ],
+        "relevant_ids": [
+          "754eabc0-9ff1-48ee-948d-7a7928b69004"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 14.78060000226833,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q29",
+        "query_type": "mixed",
+        "role": "marketing",
+        "method": "vector",
+        "retrieved_ids": [
+          "fcb27908-4257-4e21-8965-867ecc41b377",
+          "06337070-b46a-45ae-b3af-3bb137ca26d7",
+          "7e7221c3-8af6-49bc-a1ce-f055623dd851",
+          "705f9dc2-8f35-4cd3-b419-4360028d5547",
+          "2afda8be-8927-46cc-b374-53455eb06741"
+        ],
+        "relevant_ids": [
+          "7e7221c3-8af6-49bc-a1ce-f055623dd851"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hit": 1,
+        "latency_ms": 10.957000002235873,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q30",
+        "query_type": "mixed",
+        "role": "marketing",
+        "method": "vector",
+        "retrieved_ids": [
+          "ef11c8f9-5168-45d8-ae1a-26e30b78053d",
+          "1b73409d-90bb-4f1a-865b-6c2f277a0778",
+          "f2c1044c-b1d7-4bd2-82c3-eeedb4ba301c",
+          "fac034ab-4bea-4d6a-8ab8-d2cc712122c7",
+          "0f2d817f-4a56-4781-95f5-479757670138"
+        ],
+        "relevant_ids": [
+          "1b73409d-90bb-4f1a-865b-6c2f277a0778"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 11.115999997855397,
+        "access_violations": 0
+      }
+    ],
+    "bm25": [
+      {
+        "question_id": "Q01",
+        "query_type": "keyword",
+        "role": "engineering",
+        "method": "bm25",
+        "retrieved_ids": [
+          "19e77360-62b1-43cd-bd9c-f367346de664",
+          "8c1320c0-a99d-4c4d-bede-c05837169bc1",
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "4902384c-cd6b-42ac-8a96-deca46b0edf1",
+          "1a2a4da2-aaf9-4669-81cd-467db7f53374"
+        ],
+        "relevant_ids": [
+          "19e77360-62b1-43cd-bd9c-f367346de664"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 5.273699996905634,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q02",
+        "query_type": "keyword",
+        "role": "engineering",
+        "method": "bm25",
+        "retrieved_ids": [
+          "163ca743-f6bd-435f-a069-cb0c49601c2e",
+          "c3abdd9a-a089-4da1-8409-cd7d45155797",
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "4902384c-cd6b-42ac-8a96-deca46b0edf1",
+          "f05f0d30-4412-42b0-b968-4d0083e36e7e"
+        ],
+        "relevant_ids": [
+          "163ca743-f6bd-435f-a069-cb0c49601c2e"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 6.794400000217138,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q03",
+        "query_type": "semantic",
+        "role": "engineering",
+        "method": "bm25",
+        "retrieved_ids": [
+          "1ded6ffe-ad4b-45d2-8b0c-d38f6fc800d7",
+          "6cfd2791-8104-44e9-a899-45ad54ea7e99",
+          "895843d8-ca71-415b-9974-f94af78a430f",
+          "163ca743-f6bd-435f-a069-cb0c49601c2e",
+          "ab01c45a-6266-4838-8e88-780db531f8bc"
+        ],
+        "relevant_ids": [
+          "1ded6ffe-ad4b-45d2-8b0c-d38f6fc800d7"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 7.263699997565709,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q04",
+        "query_type": "semantic",
+        "role": "engineering",
+        "method": "bm25",
+        "retrieved_ids": [
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "798517ae-8942-4ece-bf78-123072eaa54b",
+          "a8180f10-8786-496f-8baf-3e83952d2298",
+          "4902384c-cd6b-42ac-8a96-deca46b0edf1",
+          "8fa83a16-d9da-4abf-a5b0-0bc62463217b"
+        ],
+        "relevant_ids": [
+          "798517ae-8942-4ece-bf78-123072eaa54b"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 6.623799999943003,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q05",
+        "query_type": "mixed",
+        "role": "engineering",
+        "method": "bm25",
+        "retrieved_ids": [
+          "4902384c-cd6b-42ac-8a96-deca46b0edf1",
+          "636e8084-636c-4d27-8a6d-623f5a970857",
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "f191837d-d028-4d89-a3f3-c43844b81262",
+          "f2051fc3-688d-4aeb-a9fb-d0c189c31b40"
+        ],
+        "relevant_ids": [
+          "636e8084-636c-4d27-8a6d-623f5a970857"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 5.874500002391869,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q06",
+        "query_type": "mixed",
+        "role": "engineering",
+        "method": "bm25",
+        "retrieved_ids": [
+          "7ccc4df5-6357-4dd5-adfc-726cff6e581a",
+          "de55cf63-cf25-42b2-b606-25526c9179e0",
+          "76fc2d75-2f29-4fd2-ba6a-a6c99c615c10",
+          "5e68a5f8-d8bf-41ed-87e8-16f06b658cbb",
+          "798517ae-8942-4ece-bf78-123072eaa54b"
+        ],
+        "relevant_ids": [
+          "7ccc4df5-6357-4dd5-adfc-726cff6e581a"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 6.6544000001158565,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q07",
+        "query_type": "keyword",
+        "role": "finance",
+        "method": "bm25",
+        "retrieved_ids": [
+          "fc351103-ac66-4ab4-9b8e-dad09c2585ac",
+          "535c8fb0-9ac4-493d-9018-ec62a7f23f1d",
+          "eb886e54-78f4-489f-8adf-526d3d313167",
+          "e0280633-3bbe-4be4-ace0-7e4611396a94",
+          "ac79e689-93a8-44f7-9417-f73318e6f5d3"
+        ],
+        "relevant_ids": [
+          "59737f1a-76c7-41d5-8275-10a17c0d6344"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 4.912800002784934,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q08",
+        "query_type": "keyword",
+        "role": "finance",
+        "method": "bm25",
+        "retrieved_ids": [
+          "7de4eab6-c95c-4f49-aa52-56c84ad472a9",
+          "f309186b-4bb4-47ed-ad90-8266f339e540",
+          "24b2ef5a-7f95-462d-9c7d-4006342ba6ab",
+          "fc351103-ac66-4ab4-9b8e-dad09c2585ac",
+          "e24f9ce1-2ea3-414f-92c3-b491d14c2ac8"
+        ],
+        "relevant_ids": [
+          "7de4eab6-c95c-4f49-aa52-56c84ad472a9"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 5.408400000305846,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q09",
+        "query_type": "semantic",
+        "role": "finance",
+        "method": "bm25",
+        "retrieved_ids": [
+          "4cbbd3c2-2713-4c57-bba4-eeecd294fac3",
+          "ad9f7be4-7529-43f7-9b9b-01f95569f48d",
+          "64bbc027-2abd-4cdc-8c83-105e528fa6b8",
+          "3406c4db-f511-4484-a72a-e84dc7452588",
+          "320f0958-0da9-4c7f-8c4c-fe14278e882f"
+        ],
+        "relevant_ids": [
+          "4cbbd3c2-2713-4c57-bba4-eeecd294fac3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 5.278799999359762,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q10",
+        "query_type": "semantic",
+        "role": "finance",
+        "method": "bm25",
+        "retrieved_ids": [
+          "36e394f9-3f90-4492-be6e-825f6996ede4",
+          "56315fac-360d-4db7-9dbc-437eb9e445ec",
+          "64bbc027-2abd-4cdc-8c83-105e528fa6b8",
+          "ac79e689-93a8-44f7-9417-f73318e6f5d3",
+          "c4eab4ac-c26b-45df-9544-47702f307a40"
+        ],
+        "relevant_ids": [
+          "56315fac-360d-4db7-9dbc-437eb9e445ec"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 6.1637000035261735,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q11",
+        "query_type": "mixed",
+        "role": "finance",
+        "method": "bm25",
+        "retrieved_ids": [
+          "cf63f631-802a-4d60-8770-1510f36f8283",
+          "32034843-8e03-4e70-8180-f3b458d5daa0",
+          "ac79e689-93a8-44f7-9417-f73318e6f5d3",
+          "c9a4b315-603a-4be5-8ab2-7fa6359fc95e",
+          "b03e2c9e-df7d-4b6e-a77d-cb1e422df534"
+        ],
+        "relevant_ids": [
+          "cf63f631-802a-4d60-8770-1510f36f8283"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 5.819799996970687,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q12",
+        "query_type": "mixed",
+        "role": "finance",
+        "method": "bm25",
+        "retrieved_ids": [
+          "5e226a0a-4bff-4cbd-aea4-a0c01de15862",
+          "1bde4e0b-8d1c-463d-8645-f4f8ed6d0d83",
+          "727db3c7-e15c-4833-b2a6-3f96d8c39afd",
+          "9622dc51-19ff-44cb-84cb-978b685c7f24",
+          "cf63f631-802a-4d60-8770-1510f36f8283"
+        ],
+        "relevant_ids": [
+          "5e226a0a-4bff-4cbd-aea4-a0c01de15862"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 5.5738000010023825,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q13",
+        "query_type": "keyword",
+        "role": "employee",
+        "method": "bm25",
+        "retrieved_ids": [
+          "8fa0a603-71fd-4634-ada4-044d6175f150",
+          "915b7b5a-5ecd-4c83-a4eb-d6c60e5ad3e8",
+          "d32d738e-a17a-427d-95ea-c52132952b21",
+          "390943bd-a8f7-4921-96ac-fc482e570a0c",
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5"
+        ],
+        "relevant_ids": [
+          "8fa0a603-71fd-4634-ada4-044d6175f150"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 3.5991000004287343,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q14",
+        "query_type": "keyword",
+        "role": "employee",
+        "method": "bm25",
+        "retrieved_ids": [
+          "50d7089c-8169-47d8-8819-4d2b1660ff84",
+          "22048b08-91e3-44e3-9c1d-57cd42cd5d66",
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "3b853a93-e267-48cb-8051-dee7bad8a997"
+        ],
+        "relevant_ids": [
+          "50d7089c-8169-47d8-8819-4d2b1660ff84"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 3.2749999991210643,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q15",
+        "query_type": "semantic",
+        "role": "employee",
+        "method": "bm25",
+        "retrieved_ids": [
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "d32d738e-a17a-427d-95ea-c52132952b21",
+          "a0351a94-c419-4400-8b2b-08de20621fc6",
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "22048b08-91e3-44e3-9c1d-57cd42cd5d66"
+        ],
+        "relevant_ids": [
+          "daf59de9-0786-4165-95f6-876f6f92edb6"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "reciprocal_rank": 0.0,
+        "hit": 0,
+        "latency_ms": 3.7609999999403954,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q16",
+        "query_type": "semantic",
+        "role": "employee",
+        "method": "bm25",
+        "retrieved_ids": [
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d",
+          "8fa0a603-71fd-4634-ada4-044d6175f150"
+        ],
+        "relevant_ids": [
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 4.252800001268042,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q17",
+        "query_type": "mixed",
+        "role": "employee",
+        "method": "bm25",
+        "retrieved_ids": [
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d",
+          "12a20f5e-e874-4ed0-881c-bbe51d9f0505",
+          "3b853a93-e267-48cb-8051-dee7bad8a997",
+          "50d7089c-8169-47d8-8819-4d2b1660ff84"
+        ],
+        "relevant_ids": [
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 3.8253999991866294,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q18",
+        "query_type": "mixed",
+        "role": "employee",
+        "method": "bm25",
+        "retrieved_ids": [
+          "fba46f12-f76f-4325-b62f-27e46174ec5e",
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "a0351a94-c419-4400-8b2b-08de20621fc6",
+          "daf59de9-0786-4165-95f6-876f6f92edb6",
+          "d32d738e-a17a-427d-95ea-c52132952b21"
+        ],
+        "relevant_ids": [
+          "fba46f12-f76f-4325-b62f-27e46174ec5e"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 4.373299998405855,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q19",
+        "query_type": "keyword",
+        "role": "hr",
+        "method": "bm25",
+        "retrieved_ids": [
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018",
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5",
+          "0238433a-3af0-4953-9cc6-b20f311c451d",
+          "04146b2a-8c5f-4246-a19c-b05961c72df6",
+          "04e0cb72-eec9-43c5-8a50-c179f283aca1"
+        ],
+        "relevant_ids": [
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 7.51250000030268,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q20",
+        "query_type": "keyword",
+        "role": "hr",
+        "method": "bm25",
+        "retrieved_ids": [
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5",
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018",
+          "0238433a-3af0-4953-9cc6-b20f311c451d",
+          "04146b2a-8c5f-4246-a19c-b05961c72df6",
+          "04e0cb72-eec9-43c5-8a50-c179f283aca1"
+        ],
+        "relevant_ids": [
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 5.511999999725958,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q21",
+        "query_type": "semantic",
+        "role": "hr",
+        "method": "bm25",
+        "retrieved_ids": [
+          "0238433a-3af0-4953-9cc6-b20f311c451d",
+          "2b47d437-62aa-4519-b31f-93546d9f52ab",
+          "69282773-a723-49e7-8b05-d84a0f0bc6ba",
+          "830870dc-ffd7-4f59-b25e-f0051dc6c6d4",
+          "c79c4b36-27a8-40c2-a146-95a8899b70ae"
+        ],
+        "relevant_ids": [
+          "0238433a-3af0-4953-9cc6-b20f311c451d"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 6.434899998566834,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q22",
+        "query_type": "semantic",
+        "role": "hr",
+        "method": "bm25",
+        "retrieved_ids": [
+          "04146b2a-8c5f-4246-a19c-b05961c72df6"
+        ],
+        "relevant_ids": [
+          "04146b2a-8c5f-4246-a19c-b05961c72df6"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 6.251300001167692,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q23",
+        "query_type": "mixed",
+        "role": "hr",
+        "method": "bm25",
+        "retrieved_ids": [
+          "04e0cb72-eec9-43c5-8a50-c179f283aca1"
+        ],
+        "relevant_ids": [
+          "04e0cb72-eec9-43c5-8a50-c179f283aca1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 6.431000001612119,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q24",
+        "query_type": "mixed",
+        "role": "hr",
+        "method": "bm25",
+        "retrieved_ids": [
+          "06dadf6d-dd8c-4200-b8e1-9d98095c2050",
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018",
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5",
+          "0238433a-3af0-4953-9cc6-b20f311c451d",
+          "04146b2a-8c5f-4246-a19c-b05961c72df6"
+        ],
+        "relevant_ids": [
+          "06dadf6d-dd8c-4200-b8e1-9d98095c2050"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 7.320799999433802,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q25",
+        "query_type": "keyword",
+        "role": "marketing",
+        "method": "bm25",
+        "retrieved_ids": [
+          "6e3e11b5-6da9-4a83-961d-0d84fc89d76b",
+          "886a64ba-215b-45a1-aaf4-85b31213bb6f",
+          "35bf589d-93ab-466e-b05e-a78e6256a0bb",
+          "705f9dc2-8f35-4cd3-b419-4360028d5547",
+          "8bedfb33-6027-4949-81fc-e8e182e779ba"
+        ],
+        "relevant_ids": [
+          "6e3e11b5-6da9-4a83-961d-0d84fc89d76b"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 8.806500001810491,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q26",
+        "query_type": "keyword",
+        "role": "marketing",
+        "method": "bm25",
+        "retrieved_ids": [
+          "257dab81-d702-4d62-a56e-2d3198213c23",
+          "d69e8abf-a238-4f3f-b340-e02a6d15b422",
+          "e1f0bc18-adc1-44a7-8e6f-436d62da6568",
+          "eac28207-fcff-46e4-a36e-0ba2d1a16cab",
+          "34132b9b-7aa3-4911-b0ca-a7123ac39cc5"
+        ],
+        "relevant_ids": [
+          "257dab81-d702-4d62-a56e-2d3198213c23"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 8.118199999444187,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q27",
+        "query_type": "semantic",
+        "role": "marketing",
+        "method": "bm25",
+        "retrieved_ids": [
+          "1ae868ab-f9dc-4bb7-8a44-4199776afb04",
+          "52a8df7f-0162-4e33-8d04-008b18ec2311",
+          "9a1e1961-ee36-468e-b390-0c48d5dbeee9",
+          "9b24056b-04b4-4ec5-8f4f-5d511f88fffe",
+          "2f97c3d4-4093-4732-8a76-31acaab10ff3"
+        ],
+        "relevant_ids": [
+          "1ae868ab-f9dc-4bb7-8a44-4199776afb04"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 7.629600000655046,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q28",
+        "query_type": "semantic",
+        "role": "marketing",
+        "method": "bm25",
+        "retrieved_ids": [
+          "754eabc0-9ff1-48ee-948d-7a7928b69004",
+          "be7627f9-7ac8-4810-89f2-b460db7ada03",
+          "06337070-b46a-45ae-b3af-3bb137ca26d7",
+          "fef89e58-bcc1-4a1f-9495-9b705388cec6",
+          "520c8c63-4714-46a6-b609-9f4c1a92fbe2"
+        ],
+        "relevant_ids": [
+          "754eabc0-9ff1-48ee-948d-7a7928b69004"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 7.94089999908465,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q29",
+        "query_type": "mixed",
+        "role": "marketing",
+        "method": "bm25",
+        "retrieved_ids": [
+          "7e7221c3-8af6-49bc-a1ce-f055623dd851",
+          "8bedfb33-6027-4949-81fc-e8e182e779ba",
+          "f570f02f-a17f-4611-b900-de79941de252",
+          "fcb27908-4257-4e21-8965-867ecc41b377",
+          "06337070-b46a-45ae-b3af-3bb137ca26d7"
+        ],
+        "relevant_ids": [
+          "7e7221c3-8af6-49bc-a1ce-f055623dd851"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 6.729400000040187,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q30",
+        "query_type": "mixed",
+        "role": "marketing",
+        "method": "bm25",
+        "retrieved_ids": [
+          "1b73409d-90bb-4f1a-865b-6c2f277a0778",
+          "0c7f01b2-99c1-4dae-82b0-ed309ecc35d6",
+          "fef89e58-bcc1-4a1f-9495-9b705388cec6",
+          "065b78a9-2ca9-4500-a8a2-f79c85553607",
+          "941325f5-cd30-4823-82ee-26d9ced41c25"
+        ],
+        "relevant_ids": [
+          "1b73409d-90bb-4f1a-865b-6c2f277a0778"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 7.638099999894621,
+        "access_violations": 0
+      }
+    ],
+    "hybrid": [
+      {
+        "question_id": "Q01",
+        "query_type": "keyword",
+        "role": "engineering",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "19e77360-62b1-43cd-bd9c-f367346de664",
+          "8c1320c0-a99d-4c4d-bede-c05837169bc1",
+          "b0903c96-0faf-4648-8b56-864f3b35b2a2",
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "4902384c-cd6b-42ac-8a96-deca46b0edf1"
+        ],
+        "relevant_ids": [
+          "19e77360-62b1-43cd-bd9c-f367346de664"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 17.17080000162241,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q02",
+        "query_type": "keyword",
+        "role": "engineering",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "163ca743-f6bd-435f-a069-cb0c49601c2e",
+          "c3abdd9a-a089-4da1-8409-cd7d45155797",
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "b0903c96-0faf-4648-8b56-864f3b35b2a2",
+          "4902384c-cd6b-42ac-8a96-deca46b0edf1"
+        ],
+        "relevant_ids": [
+          "163ca743-f6bd-435f-a069-cb0c49601c2e"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 19.48669999910635,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q03",
+        "query_type": "semantic",
+        "role": "engineering",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "1ded6ffe-ad4b-45d2-8b0c-d38f6fc800d7",
+          "6cfd2791-8104-44e9-a899-45ad54ea7e99",
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "2cccd8f2-1826-4048-88d1-61b68da10eed",
+          "7d920424-10fe-463f-9738-35d24c331fa2"
+        ],
+        "relevant_ids": [
+          "1ded6ffe-ad4b-45d2-8b0c-d38f6fc800d7"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 23.105399999622023,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q04",
+        "query_type": "semantic",
+        "role": "engineering",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "798517ae-8942-4ece-bf78-123072eaa54b",
+          "a8180f10-8786-496f-8baf-3e83952d2298",
+          "3ce2be20-8957-4662-b6c2-65044d96eb33",
+          "1ac3f70c-8b96-4e9c-b001-5f086afccd11",
+          "0210e049-6361-4a31-8f3b-9a16fea2fa7b"
+        ],
+        "relevant_ids": [
+          "798517ae-8942-4ece-bf78-123072eaa54b"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 19.39950000087265,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q05",
+        "query_type": "mixed",
+        "role": "engineering",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "636e8084-636c-4d27-8a6d-623f5a970857",
+          "f2051fc3-688d-4aeb-a9fb-d0c189c31b40",
+          "eb05766e-5135-4364-a94f-34e350bb86ba",
+          "f191837d-d028-4d89-a3f3-c43844b81262",
+          "3fdcdae5-3332-44ab-9663-81daad4747cc"
+        ],
+        "relevant_ids": [
+          "636e8084-636c-4d27-8a6d-623f5a970857"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 18.783999999868684,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q06",
+        "query_type": "mixed",
+        "role": "engineering",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "7ccc4df5-6357-4dd5-adfc-726cff6e581a",
+          "de55cf63-cf25-42b2-b606-25526c9179e0",
+          "e834158a-8d14-466a-9a46-99178a3b5353",
+          "bc93cb4f-b2a1-4535-90c0-76e7726fe096",
+          "76fc2d75-2f29-4fd2-ba6a-a6c99c615c10"
+        ],
+        "relevant_ids": [
+          "7ccc4df5-6357-4dd5-adfc-726cff6e581a"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 19.076100001257146,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q07",
+        "query_type": "keyword",
+        "role": "finance",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "59737f1a-76c7-41d5-8275-10a17c0d6344",
+          "eb886e54-78f4-489f-8adf-526d3d313167",
+          "fc351103-ac66-4ab4-9b8e-dad09c2585ac",
+          "535c8fb0-9ac4-493d-9018-ec62a7f23f1d",
+          "8031a046-b4fb-40fe-9148-27010e83bb6f"
+        ],
+        "relevant_ids": [
+          "59737f1a-76c7-41d5-8275-10a17c0d6344"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 18.793000002915505,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q08",
+        "query_type": "keyword",
+        "role": "finance",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "7de4eab6-c95c-4f49-aa52-56c84ad472a9",
+          "24b2ef5a-7f95-462d-9c7d-4006342ba6ab",
+          "fc351103-ac66-4ab4-9b8e-dad09c2585ac",
+          "e24f9ce1-2ea3-414f-92c3-b491d14c2ac8",
+          "6fb80daa-fc43-4b0a-a275-696c88eb3d1c"
+        ],
+        "relevant_ids": [
+          "7de4eab6-c95c-4f49-aa52-56c84ad472a9"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 18.384099999821046,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q09",
+        "query_type": "semantic",
+        "role": "finance",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "4cbbd3c2-2713-4c57-bba4-eeecd294fac3",
+          "ad9f7be4-7529-43f7-9b9b-01f95569f48d",
+          "64bbc027-2abd-4cdc-8c83-105e528fa6b8",
+          "fe17ccb3-ee34-46ac-af9b-5ba025e15c43",
+          "3406c4db-f511-4484-a72a-e84dc7452588"
+        ],
+        "relevant_ids": [
+          "4cbbd3c2-2713-4c57-bba4-eeecd294fac3"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 20.469699997192947,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q10",
+        "query_type": "semantic",
+        "role": "finance",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "36e394f9-3f90-4492-be6e-825f6996ede4",
+          "56315fac-360d-4db7-9dbc-437eb9e445ec",
+          "5231759e-79fd-49fe-b09d-166806362528",
+          "727db3c7-e15c-4833-b2a6-3f96d8c39afd",
+          "ac79e689-93a8-44f7-9417-f73318e6f5d3"
+        ],
+        "relevant_ids": [
+          "56315fac-360d-4db7-9dbc-437eb9e445ec"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 31.25059999729274,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q11",
+        "query_type": "mixed",
+        "role": "finance",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "cf63f631-802a-4d60-8770-1510f36f8283",
+          "32034843-8e03-4e70-8180-f3b458d5daa0",
+          "ac79e689-93a8-44f7-9417-f73318e6f5d3",
+          "b03e2c9e-df7d-4b6e-a77d-cb1e422df534",
+          "c9a4b315-603a-4be5-8ab2-7fa6359fc95e"
+        ],
+        "relevant_ids": [
+          "cf63f631-802a-4d60-8770-1510f36f8283"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 20.51240000218968,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q12",
+        "query_type": "mixed",
+        "role": "finance",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "1bde4e0b-8d1c-463d-8645-f4f8ed6d0d83",
+          "5e226a0a-4bff-4cbd-aea4-a0c01de15862",
+          "727db3c7-e15c-4833-b2a6-3f96d8c39afd",
+          "b7f78899-dc0b-4306-b3b5-d1977066e126",
+          "2354c07c-9ccf-408d-b70e-f553e0fe9b1a"
+        ],
+        "relevant_ids": [
+          "5e226a0a-4bff-4cbd-aea4-a0c01de15862"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 19.170399998984067,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q13",
+        "query_type": "keyword",
+        "role": "employee",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "8fa0a603-71fd-4634-ada4-044d6175f150",
+          "915b7b5a-5ecd-4c83-a4eb-d6c60e5ad3e8",
+          "daf59de9-0786-4165-95f6-876f6f92edb6",
+          "916cbc13-b9c7-4d8d-b8ed-fe49978c6c3e",
+          "d32d738e-a17a-427d-95ea-c52132952b21"
+        ],
+        "relevant_ids": [
+          "8fa0a603-71fd-4634-ada4-044d6175f150"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 13.322599999810336,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q14",
+        "query_type": "keyword",
+        "role": "employee",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "50d7089c-8169-47d8-8819-4d2b1660ff84",
+          "22048b08-91e3-44e3-9c1d-57cd42cd5d66",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "8fa0a603-71fd-4634-ada4-044d6175f150"
+        ],
+        "relevant_ids": [
+          "50d7089c-8169-47d8-8819-4d2b1660ff84"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 17.620300000999123,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q15",
+        "query_type": "semantic",
+        "role": "employee",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "daf59de9-0786-4165-95f6-876f6f92edb6",
+          "d32d738e-a17a-427d-95ea-c52132952b21",
+          "fba46f12-f76f-4325-b62f-27e46174ec5e"
+        ],
+        "relevant_ids": [
+          "daf59de9-0786-4165-95f6-876f6f92edb6"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hit": 1,
+        "latency_ms": 13.937200001237215,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q16",
+        "query_type": "semantic",
+        "role": "employee",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d",
+          "fba46f12-f76f-4325-b62f-27e46174ec5e",
+          "0adf889b-d602-4af1-88a6-d3723299d7a7"
+        ],
+        "relevant_ids": [
+          "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 16.466200002469122,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q17",
+        "query_type": "mixed",
+        "role": "employee",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "12a20f5e-e874-4ed0-881c-bbe51d9f0505",
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d",
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "655015cd-1832-415b-83c4-340a1ef86248",
+          "d682e8e0-dcf8-43da-b631-73eabc3c7b0e"
+        ],
+        "relevant_ids": [
+          "6b9b1812-31ef-4f45-94fe-d66022b2c05d"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 15.373700000054669,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q18",
+        "query_type": "mixed",
+        "role": "employee",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "fba46f12-f76f-4325-b62f-27e46174ec5e",
+          "daf59de9-0786-4165-95f6-876f6f92edb6",
+          "e19a0569-b322-432b-8f9d-395d7b1c4be5",
+          "0adf889b-d602-4af1-88a6-d3723299d7a7",
+          "1dcf9a67-f6b6-4fe9-969d-c0deefbd8c91"
+        ],
+        "relevant_ids": [
+          "fba46f12-f76f-4325-b62f-27e46174ec5e"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 19.789500001934357,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q19",
+        "query_type": "keyword",
+        "role": "hr",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018",
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5",
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "0238433a-3af0-4953-9cc6-b20f311c451d"
+        ],
+        "relevant_ids": [
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 19.2399999978079,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q20",
+        "query_type": "keyword",
+        "role": "hr",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5",
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018",
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "0238433a-3af0-4953-9cc6-b20f311c451d"
+        ],
+        "relevant_ids": [
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 17.598099999304395,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q21",
+        "query_type": "semantic",
+        "role": "hr",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "2b47d437-62aa-4519-b31f-93546d9f52ab",
+          "69282773-a723-49e7-8b05-d84a0f0bc6ba",
+          "0238433a-3af0-4953-9cc6-b20f311c451d",
+          "830870dc-ffd7-4f59-b25e-f0051dc6c6d4",
+          "c79c4b36-27a8-40c2-a146-95a8899b70ae"
+        ],
+        "relevant_ids": [
+          "0238433a-3af0-4953-9cc6-b20f311c451d"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "hit": 1,
+        "latency_ms": 18.11679999809712,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q22",
+        "query_type": "semantic",
+        "role": "hr",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "04146b2a-8c5f-4246-a19c-b05961c72df6",
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "5bc21bb9-b48c-4574-a635-76219ccc18f7",
+          "800681c1-3020-48a8-9eab-1d4b08b51d2a",
+          "58d422ee-3825-4de7-aa61-a02462683878"
+        ],
+        "relevant_ids": [
+          "04146b2a-8c5f-4246-a19c-b05961c72df6"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 21.2863999986439,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q23",
+        "query_type": "mixed",
+        "role": "hr",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "04e0cb72-eec9-43c5-8a50-c179f283aca1",
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "58d422ee-3825-4de7-aa61-a02462683878",
+          "e15402e6-c535-4232-9e41-184fbb09f150",
+          "a4ae33fc-dc90-4866-b2b2-68ba884c505d"
+        ],
+        "relevant_ids": [
+          "04e0cb72-eec9-43c5-8a50-c179f283aca1"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 21.63999999902444,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q24",
+        "query_type": "mixed",
+        "role": "hr",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "06dadf6d-dd8c-4200-b8e1-9d98095c2050",
+          "950f43d2-f6fe-49aa-997e-e01de763cfe1",
+          "0006ff7a-59b5-43ba-9881-57e7b8e05018",
+          "06fe4663-c32c-4ed3-99d8-4757dd9fcc24",
+          "016220a6-24ef-40c9-aafc-f67945b3a5f5"
+        ],
+        "relevant_ids": [
+          "06dadf6d-dd8c-4200-b8e1-9d98095c2050"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 22.325500001898035,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q25",
+        "query_type": "keyword",
+        "role": "marketing",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "6e3e11b5-6da9-4a83-961d-0d84fc89d76b",
+          "886a64ba-215b-45a1-aaf4-85b31213bb6f",
+          "705f9dc2-8f35-4cd3-b419-4360028d5547",
+          "7b1dc5ec-2e31-4b35-8dfa-70b0238ae321",
+          "35bf589d-93ab-466e-b05e-a78e6256a0bb"
+        ],
+        "relevant_ids": [
+          "6e3e11b5-6da9-4a83-961d-0d84fc89d76b"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 22.64590000049793,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q26",
+        "query_type": "keyword",
+        "role": "marketing",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "2fc5e4b9-a43e-4ded-b3c7-c022a76d50e8",
+          "257dab81-d702-4d62-a56e-2d3198213c23",
+          "f570f02f-a17f-4611-b900-de79941de252",
+          "6391be81-e670-4092-869d-7382195ec321",
+          "d69e8abf-a238-4f3f-b340-e02a6d15b422"
+        ],
+        "relevant_ids": [
+          "257dab81-d702-4d62-a56e-2d3198213c23"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "hit": 1,
+        "latency_ms": 20.851900000707246,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q27",
+        "query_type": "semantic",
+        "role": "marketing",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "1ae868ab-f9dc-4bb7-8a44-4199776afb04",
+          "29191ded-dfcf-4134-9a53-87a499156bb5",
+          "2f97c3d4-4093-4732-8a76-31acaab10ff3",
+          "52a8df7f-0162-4e33-8d04-008b18ec2311",
+          "8d8f894d-49f2-4ba6-9810-43a5b7129e85"
+        ],
+        "relevant_ids": [
+          "1ae868ab-f9dc-4bb7-8a44-4199776afb04"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 23.18079999895417,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q28",
+        "query_type": "semantic",
+        "role": "marketing",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "754eabc0-9ff1-48ee-948d-7a7928b69004",
+          "06337070-b46a-45ae-b3af-3bb137ca26d7",
+          "90e59884-5201-473f-b29d-a1d38eff13a3",
+          "065b78a9-2ca9-4500-a8a2-f79c85553607",
+          "be7627f9-7ac8-4810-89f2-b460db7ada03"
+        ],
+        "relevant_ids": [
+          "754eabc0-9ff1-48ee-948d-7a7928b69004"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 23.352000000159023,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q29",
+        "query_type": "mixed",
+        "role": "marketing",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "7e7221c3-8af6-49bc-a1ce-f055623dd851",
+          "fcb27908-4257-4e21-8965-867ecc41b377",
+          "06337070-b46a-45ae-b3af-3bb137ca26d7",
+          "8bedfb33-6027-4949-81fc-e8e182e779ba",
+          "dc8ac81b-4fda-49a2-ab00-9279bf10a3fe"
+        ],
+        "relevant_ids": [
+          "7e7221c3-8af6-49bc-a1ce-f055623dd851"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 19.9337000012747,
+        "access_violations": 0
+      },
+      {
+        "question_id": "Q30",
+        "query_type": "mixed",
+        "role": "marketing",
+        "method": "hybrid",
+        "retrieved_ids": [
+          "1b73409d-90bb-4f1a-865b-6c2f277a0778",
+          "ef11c8f9-5168-45d8-ae1a-26e30b78053d",
+          "f2c1044c-b1d7-4bd2-82c3-eeedb4ba301c",
+          "fef89e58-bcc1-4a1f-9495-9b705388cec6",
+          "0c7f01b2-99c1-4dae-82b0-ed309ecc35d6"
+        ],
+        "relevant_ids": [
+          "1b73409d-90bb-4f1a-865b-6c2f277a0778"
+        ],
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit": 1,
+        "latency_ms": 20.796400000108406,
+        "access_violations": 0
+      }
+    ]
+  }
+}

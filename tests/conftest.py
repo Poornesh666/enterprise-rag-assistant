@@ -7,6 +7,7 @@ from sqlalchemy.pool import StaticPool
 
 from app.main import app
 from app.core.database import Base, get_db
+from app.core.rate_limit import reset_all_rate_limiters
 from app.core.security import hash_password
 from app.models.users import User
 
@@ -27,6 +28,7 @@ TestingSessionLocal = sessionmaker(
 @pytest.fixture
 def client():
     """Provide a clean, isolated database for each test."""
+    reset_all_rate_limiters()
     Base.metadata.drop_all(bind=test_engine)
     Base.metadata.create_all(bind=test_engine)
 

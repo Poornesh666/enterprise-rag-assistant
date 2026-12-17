@@ -1,8 +1,4 @@
-# ---------------------------------------------------------
-# Load Chroma Vector Database
-# ---------------------------------------------------------
-from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+"""SQLite / SQLAlchemy database engine and session management."""
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
@@ -10,30 +6,15 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 from app.core.config import settings
 
 
-# ---------------------------------------------------------
-# Hugging Face Embeddings
-# ---------------------------------------------------------
-# Generate embeddings locally instead of using paid API inference
-embedding_function = HuggingFaceEmbeddings(
-    model_name=settings.embedding_model
-)
+SQLALCHEMY_DATABASE_URL = settings.database_url
 
-# Connect to the existing persistent Chroma collection.
-vectordb = Chroma(
-    persist_directory=settings.chroma_db_path,
-    embedding_function=embedding_function,
-    collection_name=settings.collection_name,
-)
-
-
-# ---------------------------------------------------------
-# SQLite Database
-# ---------------------------------------------------------
-SQLALCHEMY_DATABASE_URL = "sqlite:///./enterprise_rag.db"
+engine_kwargs = {}
+if SQLALCHEMY_DATABASE_URL.startswith("sqlite"):
+    engine_kwargs["connect_args"] = {"check_same_thread": False}
 
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL,
-    connect_args={"check_same_thread": False},
+    **engine_kwargs,
 )
 
 SessionLocal = sessionmaker(
@@ -45,24 +26,15 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 
-# ---------------------------------------------------------
-# Initialize Database Tables
-# ---------------------------------------------------------
 def init_db():
-    """
-    Create all database tables if they do not already exist.
-    """
+    """Create all database tables if they do not already exist."""
     Base.metadata.create_all(bind=engine)
 
 
-# ---------------------------------------------------------
-# Database Dependency
-# ---------------------------------------------------------
 def get_db():
+    """Yield a SQLAlchemy session per request."""
     db = SessionLocal()
-
     try:
         yield db
-
     finally:
         db.close()

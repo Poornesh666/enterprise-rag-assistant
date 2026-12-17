@@ -1,18 +1,14 @@
 services:
-
-  backend:
-
+  app:
     build: .
-
-    container_name: enterprise-rag-backend
-
+    container_name: enterprise-rag-assistant
     ports:
       - "8000:8000"
-
     env_file:
       - .env
-
-    volumes:
-      - .:/app
-
+    environment:
+      - PORT=8000
+      - ENVIRONMENT=development
+      - COOKIE_SECURE=false
+    mem_limit: 512m
     restart: unless-stopped

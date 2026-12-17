@@ -1,14 +1,17 @@
 from datetime import datetime, timedelta, timezone
 
-from jose import JWTError, jwt
-from passlib.context import CryptContext
-
-from app.core.config import settings
-
 from typing import Optional
 
-from fastapi.security import OAuth2PasswordBearer
 from fastapi import Depends, HTTPException
+from fastapi.security import OAuth2PasswordBearer
+from jose import JWTError, jwt
+from passlib.context import CryptContext
+from sqlalchemy.orm import Session
+
+from app.core.config import settings
+from app.core.database import get_db
+from app.models.users import User
+from app.rag.access_policy import normalize_role
 
 pwd_context = CryptContext(
     schemes=["bcrypt"],
@@ -48,13 +51,31 @@ def verify_access_token(token: str) -> Optional[dict]:
      
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
-def get_current_user(token: str = Depends(oauth2_scheme)) -> Optional[dict]:
-     user = verify_access_token(token)
-     
+def get_current_user(
+     token: str = Depends(oauth2_scheme),
+     db: Session = Depends(get_db),
+) -> Optional[dict]:
+     payload = verify_access_token(token)
+
+     if payload is None:
+          raise HTTPException(
+               status_code=401,
+               detail="Invalid or Expired token",
+          )
+
+     user = db.query(User).filter(User.username == payload["username"]).first()
      if user is None:
           raise HTTPException(
                status_code=401,
                detail="Invalid or Expired token",
           )
-          
-     return user
+
+     try:
+          role = normalize_role(user.role)
+     except ValueError as exc:
+          raise HTTPException(
+               status_code=401,
+               detail="Invalid or Expired token",
+          ) from exc
+
+     return {"username": user.username, "role": role}

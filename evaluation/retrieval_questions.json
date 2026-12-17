@@ -1,0 +1,272 @@
+[
+  {
+    "id": "Q01",
+    "question": "What are the disaster recovery RTO and RPO targets?",
+    "role": "engineering",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "19e77360-62b1-43cd-bd9c-f367346de664"
+    ]
+  },
+  {
+    "id": "Q02",
+    "question": "What are the S1 and S2 defect SLAs?",
+    "role": "engineering",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "163ca743-f6bd-435f-a069-cb0c49601c2e"
+    ]
+  },
+  {
+    "id": "Q03",
+    "question": "Whose approval is needed before a proposed code change can pass review?",
+    "role": "engineering",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "1ded6ffe-ad4b-45d2-8b0c-d38f6fc800d7"
+    ]
+  },
+  {
+    "id": "Q04",
+    "question": "How are transactions coordinated when they span several independent services?",
+    "role": "engineering",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "798517ae-8942-4ece-bf78-123072eaa54b"
+    ]
+  },
+  {
+    "id": "Q05",
+    "question": "Which caching layers are used and how are cached entries invalidated?",
+    "role": "engineering",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "636e8084-636c-4d27-8a6d-623f5a970857"
+    ]
+  },
+  {
+    "id": "Q06",
+    "question": "How does centralized logging trace requests across services?",
+    "role": "engineering",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "7ccc4df5-6357-4dd5-adfc-726cff6e581a"
+    ]
+  },
+  {
+    "id": "Q07",
+    "question": "What was the software subscription expense and YoY increase in the 2024 financial summary?",
+    "role": "finance",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "59737f1a-76c7-41d5-8275-10a17c0d6344"
+    ]
+  },
+  {
+    "id": "Q08",
+    "question": "What DSO and industry benchmark are reported in the annual financial summary?",
+    "role": "finance",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "7de4eab6-c95c-4f49-aa52-56c84ad472a9"
+    ]
+  },
+  {
+    "id": "Q09",
+    "question": "How did finance respond when influencer campaigns failed to deliver expected returns?",
+    "role": "finance",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "4cbbd3c2-2713-4c57-bba4-eeecd294fac3"
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "How did finance address rising supplier prices in Latin America?",
+    "role": "finance",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "56315fac-360d-4db7-9dbc-437eb9e445ec"
+    ]
+  },
+  {
+    "id": "Q11",
+    "question": "What was operating cash flow in the financial summary and how did vendor payment delays affect liquidity?",
+    "role": "finance",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "cf63f631-802a-4d60-8770-1510f36f8283"
+    ]
+  },
+  {
+    "id": "Q12",
+    "question": "What was Q4 2024 cash flow from operations and its YoY growth?",
+    "role": "finance",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "5e226a0a-4bff-4cbd-aea4-a0c01de15862"
+    ]
+  },
+  {
+    "id": "Q13",
+    "question": "What are the employer and employee EPF contribution rates?",
+    "role": "employee",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "8fa0a603-71fd-4634-ada4-044d6175f150"
+    ]
+  },
+  {
+    "id": "Q14",
+    "question": "When is a medical certificate required for sick leave?",
+    "role": "employee",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "50d7089c-8169-47d8-8819-4d2b1660ff84"
+    ]
+  },
+  {
+    "id": "Q15",
+    "question": "When should I report a mistake in my monthly pay?",
+    "role": "employee",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "daf59de9-0786-4165-95f6-876f6f92edb6"
+    ]
+  },
+  {
+    "id": "Q16",
+    "question": "How long after leaving the company should I expect my final dues?",
+    "role": "employee",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "74d81e1a-34ff-4ccb-bf84-f8358a61dbcd"
+    ]
+  },
+  {
+    "id": "Q17",
+    "question": "How many days per week can eligible employees work from home and whose approval is required?",
+    "role": "employee",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "6b9b1812-31ef-4f45-94fe-d66022b2c05d"
+    ]
+  },
+  {
+    "id": "Q18",
+    "question": "What is the HRMS expense claim deadline and what supporting documents are needed?",
+    "role": "employee",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "fba46f12-f76f-4325-b62f-27e46174ec5e"
+    ]
+  },
+  {
+    "id": "Q19",
+    "question": "What is the leave_balance for FINEMP1094?",
+    "role": "hr",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "0006ff7a-59b5-43ba-9881-57e7b8e05018"
+    ]
+  },
+  {
+    "id": "Q20",
+    "question": "What is the attendance_pct for FINEMP1060?",
+    "role": "hr",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "016220a6-24ef-40c9-aafc-f67945b3a5f5"
+    ]
+  },
+  {
+    "id": "Q21",
+    "question": "Which city is the Risk Analyst with employee ID FINEMP1063 based in?",
+    "role": "hr",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "0238433a-3af0-4953-9cc6-b20f311c451d"
+    ]
+  },
+  {
+    "id": "Q22",
+    "question": "When did employee FINEMP1026 start working for the company?",
+    "role": "hr",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "04146b2a-8c5f-4246-a19c-b05961c72df6"
+    ]
+  },
+  {
+    "id": "Q23",
+    "question": "For FINEMP1090, what is the job title and how many leave days have been taken?",
+    "role": "hr",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "04e0cb72-eec9-43c5-8a50-c179f283aca1"
+    ]
+  },
+  {
+    "id": "Q24",
+    "question": "For FINEMP1014, what is the department and performance rating?",
+    "role": "hr",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "06dadf6d-dd8c-4200-b8e1-9d98095c2050"
+    ]
+  },
+  {
+    "id": "Q25",
+    "question": "What was the Google Ads CTR for European campaigns in Q1 2024?",
+    "role": "marketing",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "6e3e11b5-6da9-4a83-961d-0d84fc89d76b"
+    ]
+  },
+  {
+    "id": "Q26",
+    "question": "What was the Q2 2024 target CPA?",
+    "role": "marketing",
+    "query_type": "keyword",
+    "relevant_ids": [
+      "257dab81-d702-4d62-a56e-2d3198213c23"
+    ]
+  },
+  {
+    "id": "Q27",
+    "question": "How many new customers came through regional influencer collaborations in Southeast Asia in Q2?",
+    "role": "marketing",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "1ae868ab-f9dc-4bb7-8a44-4199776afb04"
+    ]
+  },
+  {
+    "id": "Q28",
+    "question": "How many customers joined the Q3 rewards scheme and what proportion used their rewards?",
+    "role": "marketing",
+    "query_type": "semantic",
+    "relevant_ids": [
+      "754eabc0-9ff1-48ee-948d-7a7928b69004"
+    ]
+  },
+  {
+    "id": "Q29",
+    "question": "What were the Q1 InstantPay email open and conversion rates?",
+    "role": "marketing",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "7e7221c3-8af6-49bc-a1ce-f055623dd851"
+    ]
+  },
+  {
+    "id": "Q30",
+    "question": "How many Latin American merchants were onboarded in Q3 and how much co-branded revenue did they generate?",
+    "role": "marketing",
+    "query_type": "mixed",
+    "relevant_ids": [
+      "1b73409d-90bb-4f1a-865b-6c2f277a0778"
+    ]
+  }
+]

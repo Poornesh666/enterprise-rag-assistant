@@ -4,8 +4,8 @@ from langchain_core.documents import Document
 from langgraph.graph import StateGraph, START, END
     
 from app.rag.retriever import retrieve_documents
-from app.rag.pipeline import build_prompt
 from app.rag.llm import generate_response
+from app.rag.pipeline import build_prompt, build_context
 
 class RAGState(TypedDict):
     question: str
@@ -29,26 +29,19 @@ def retrieve_node(state: RAGState) -> dict:
     
     
 def generate_node(state: RAGState) -> dict:
-    """
-    Generate an answer using the retrieved documents.
-    """
 
-    context = "\n\n".join(
-        doc.page_content for doc in state["documents"]
-    )
+    context = build_context(state["documents"])
 
     prompt = build_prompt(
         context=context,
         role=state["role"],
-        question=state["question"],
+        question=state["question"]
     )
 
     answer = generate_response(prompt)
 
-    return {
-        "answer": answer
-    }
-    
+    return {"answer": answer}
+
 
 def route_after_retrieval(state: RAGState) -> str:
     """
